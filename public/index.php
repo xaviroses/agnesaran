@@ -5,15 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <?php $section_icon = 'home'; include __DIR__ . '/inc/head-extra.php'; ?>
 <title>Agnès Aran — No puc estar quieta</title>
-<meta name="description" content="Agnès Aran: assessora de lactància, veu (locucions, jingles i música) i cuina de casa. Barcelona.">
+<meta name="description" content="Agnès Aran, de Barcelona. Directora creativa a COCU i assessora de lactància. M'agrada cantar i cuinar. Directora creativa en COCU y asesora de lactancia. Creative director at COCU and breastfeeding counsellor.">
 <link rel="canonical" href="<?= e($cfg['site_url']) ?>/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Agnès Aran — No puc estar quieta">
 <meta property="og:description" content="Lactància, veu i cuina. Barcelona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
 <style>
 html,body{margin:0;height:100%;background:#F3EADB}
 main{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;font-family:'Bebas Neue',Impact,sans-serif;color:#1E1A16}
-h1{margin:0;width:100%;height:100%}
+/* --b: gruix de la franja; --h: alçada de la pantalla (dvh al mòbil, per la barra del navegador) */
+main{--b:clamp(26px,3.2vw,44px);--fs:clamp(13px,1.6vw,22px);--h:100vh}
+@supports (height:100dvh){main{--h:100dvh}}
+h1{position:absolute;inset:var(--b);margin:0}
+/* Marc de text que fa la volta a la pantalla */
+.band{position:absolute;z-index:1;height:var(--b);overflow:hidden;white-space:nowrap;display:flex;align-items:center;background:#F3EADB}
+.b-top{top:0;left:0;width:100%}
+.b-bot{bottom:0;left:0;width:100%;transform:rotate(180deg)}
+.b-dre{top:var(--b);left:100%;width:calc(var(--h) - 2 * var(--b));transform-origin:0 0;transform:rotate(90deg)}
+.b-esq{top:calc(var(--h) - var(--b));left:0;width:calc(var(--h) - 2 * var(--b));transform-origin:0 0;transform:rotate(-90deg)}
+.track{display:inline-flex;margin:0;font:400 var(--fs)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em;animation:corre 90s linear infinite}
+.track span{padding-right:.5em}
+@keyframes corre{to{transform:translateX(-50%)}}
 svg.mot{display:block}
 .lg{position:absolute;z-index:2;display:block}
 .lg:focus-visible{outline:3px solid #1E1A16;outline-offset:6px;border-radius:12px}
@@ -39,7 +54,7 @@ svg.mot{display:block}
 @keyframes deriva4{0%{translate:0 0;rotate:0deg}50%{translate:2vw -2.5vh;rotate:-5deg}100%{translate:-1vw 1.5vh;rotate:4deg}}
 @keyframes gota{0%,100%{transform:translateY(-6%)}50%{transform:translateY(6%)}}
 @media (max-aspect-ratio:3/4){.cocu{left:2vw;top:0}.lact{right:5vw;top:58vh}.veu{right:20vw;top:72vh}.cuina{left:14vw;top:64vh}}
-@media (prefers-reduced-motion:reduce){.cocu,.lact,.veu,.cuina,.lact svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.cocu,.lact,.veu,.cuina,.lact svg,.track{animation:none}}
 </style>
 </head>
 <body>
@@ -57,6 +72,18 @@ svg.mot{display:block}
 </g>
 </svg>
 </h1>
+<div class="band b-top"><p class="track"><span lang="ca">Agnès Aran · Barcelona · Directora creativa a COCU · Assessora de lactància · M'agrada cantar i cuinar ·</span><span lang="es">Agnès Aran · Barcelona · Directora creativa en COCU · Asesora de lactancia · Me gusta cantar y cocinar ·</span><span lang="en">Agnès Aran · Barcelona · Creative director at COCU · Breastfeeding counsellor · I love singing and cooking ·</span></p></div>
+<div class="band b-dre" aria-hidden="true"><p class="track"></p></div>
+<div class="band b-bot" aria-hidden="true"><p class="track"></p></div>
+<div class="band b-esq" aria-hidden="true"><p class="track"></p></div>
 </main>
+<script>
+// El text només és un cop a l'HTML (per a Google i lectors de pantalla); aquí es repeteix perquè la volta no tingui salts
+(function(){
+  var src=document.querySelector('.b-top .track'), g=src.innerHTML;
+  src.insertAdjacentHTML('beforeend','<span aria-hidden="true" style="display:contents">'+g+g+g+'</span>');
+  document.querySelectorAll('.band[aria-hidden] .track').forEach(function(t){t.innerHTML=g+g+g+g});
+})();
+</script>
 </body>
 </html>
